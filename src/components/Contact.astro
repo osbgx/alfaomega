@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { CONTACT, wa } from '../lib/site';
+---
+<section class="contact" id="contacto" aria-labelledby="contacto-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Escribinos</p>
+      <h2 id="contacto-title">Hablemos de tu negocio</h2>
+      <p>Contanos qué necesitás y te decimos cómo te podemos ayudar. Sin compromiso.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <form id="contact-form" class="contact-form">
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" required autocomplete="name" placeholder="Tu nombre">
+        </div>
+        <div class="field">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="09XX XXX XXX">
+        </div>
+        <div class="field full">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="tu@email.com">
+        </div>
+        <div class="field full">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" required placeholder="¿En qué te podemos ayudar?"></textarea>
+        </div>
+        <div class="full">
+          <button type="submit" class="btn btn-primary"><Icon name="brand-whatsapp" size={16} /> Enviar consulta</button>
+        </div>
+        <p class="form-note full">Tu consulta se abre en WhatsApp lista para enviar. No guardamos tus datos en este sitio.</p>
+      </form>
+
+      <aside class="contact-side" aria-label="Contacto directo">
+        <div>
+          <h3>¿Preferís hablar directo?</h3>
+          <p>Escribinos por WhatsApp y te respondemos a la brevedad.</p>
+        </div>
+        <a class="btn btn-white" href={wa('Hola, quiero comunicarme directamente con un asesor.')} target="_blank" rel="noopener">
+          <Icon name="brand-whatsapp" size={16} /> Ir a WhatsApp
+        </a>
+        <div class="contact-list">
+          <a href={`mailto:${CONTACT.email}`}><Icon name="mail" size={18} /> {CONTACT.email}</a>
+          <span><Icon name="map-pin" size={18} /> {CONTACT.city}, {CONTACT.countryName}</span>
+          <span><Icon name="clock" size={18} /> {CONTACT.hours}</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

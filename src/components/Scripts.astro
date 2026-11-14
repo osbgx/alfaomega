@@ -1,0 +1,264 @@
+---
+import { CONTACT } from '../lib/site';
+---
+<script is:inline define:vars={{ WA_NUMBER: CONTACT.whatsapp }}>window.__WA = WA_NUMBER;</script>
+<script>
+  const WA_NUMBER: string = (window as any).__WA;
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
+
+  const esc = (v: unknown) =>
+    String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+
+  const ICON_PATHS: Record<string, string> = {
+    'alert-triangle': '<path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/>',
+    'circle-x': '<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M10 10l4 4m0 -4l-4 4"/>',
+    'info-circle': '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/>',
+    'link': '<path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/>',
+  };
+  const icon = (name: string, size = 16) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] ?? ''}</svg>`;
+
+  // ── MENÚ MÓVIL ──
+  const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+  if (menu) {
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+    matchMedia('(min-width: 900px)').addEventListener('change', (m) => { if (m.matches) menu.open = false; });
+  }
+
+  // ── COTIZACIONES ──
+  const fmtGs = (n: number) => new Intl.NumberFormat('es-PY', { maximumFractionDigits: 0 }).format(n);
+  const setText = (id: string, txt: string) => { const el = $(id); if (el) el.textContent = txt; };
+
+  fetch('https://4hconsultinggroup.com/cotizacion-bcp.php')
+    .then((r) => r.json())
+    .then((d) => {
+      if (!d?.ok) return;
+      setText('rate-compra', `Gs. ${d.compra}`);
+      setText('rate-venta', `Gs. ${d.venta}`);
+    })
+    .catch(() => {});
+
+  fetch('https://open.er-api.com/v6/latest/USD')
+    .then((r) => r.json())
+    .then((d) => {
+      const pyg = d?.rates?.PYG;
+      if (!pyg) return;
+      setText('rate-eur', `Gs. ${fmtGs(pyg / d.rates.EUR)}`);
+      setText('rate-brl', `Gs. ${fmtGs(pyg / d.rates.BRL)}`);
+      setText('rate-ars', `Gs. ${fmtGs(pyg / d.rates.ARS)}`);
+    })
+    .catch(() => {});
+
+  const items = document.querySelectorAll('.cotizacion-item');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (items.length > 1) {
+    let current = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      items[current].classList.remove('active');
+      current = (current + 1) % items.length;
+      items[current].classList.add('active');
+    }, reduced ? 6000 : 3500);
+  }
+
+  // ── FORMULARIO DE CONTACTO → WhatsApp ──
+  const form = $<HTMLFormElement>('contact-form');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const d = new FormData(form);
+    const texto = `Hola, soy ${d.get('nombre')}. Quiero hacer una consulta.\nEmail: ${d.get('email')}\nTeléfono: ${d.get('telefono')}\nMensaje: ${d.get('mensaje')}`;
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    form.reset();
+  });
+
+  // ── CALCULADORA SALARIAL ──
+  const IPS_RATE = 0.09;
+  const gs = (n: number) => 'Gs. ' + Math.round(n).toLocaleString('es-PY');
+  const inputBruto = $<HTMLInputElement>('calc-bruto');
+  const inputDias = $<HTMLInputElement>('calc-dias');
+  const calcResult = $('calc-result');
+
+  inputBruto?.addEventListener('input', () => {
+    const n = parseInt(inputBruto.value.replace(/\D/g, ''), 10) || 0;
+    inputBruto.value = n ? n.toLocaleString('es-PY') : '';
+  });
+
+  $<HTMLFormElement>('calc-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!inputBruto || !inputDias || !calcResult) return;
+    const base = parseInt(inputBruto.value.replace(/\D/g, ''), 10) || 0;
+    const dias = Math.max(1, Math.min(31, parseInt(inputDias.value, 10) || 30));
+    inputDias.value = String(dias);
+    calcResult.hidden = false;
+    if (base <= 0) {
+      setText('res-bruto', '—'); setText('res-ips', '—'); setText('res-neto', 'Ingresá un salario');
+      inputBruto.focus();
+      return;
+    }
+    const bruto = (base / 30) * dias;
+    const ips = bruto * IPS_RATE;
+    setText('res-bruto', gs(bruto));
+    setText('res-ips', '− ' + gs(ips));
+    setText('res-neto', gs(bruto - ips));
+    calcResult.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+  });
+
+  // ── BUSCADOR DE RUC ──
+  const rucInput = $<HTMLInputElement>('rucInput');
+  const area = $('resultArea');
+  const btnClear = $('btnClear');
+
+  const estadoClass = (estado: string) =>
+    estado === 'ACTIVO' ? 'activo' : ['BLOQUEADO', 'CANCELADO', 'SUSPENDIDO'].includes(estado) ? 'bloqueado' : 'otro';
+
+  const msgBox = (kind: 'error' | 'info', iconName: string, title: string, sub: string, extra = '') => `
+    <div class="${kind === 'error' ? 'result-not-found' : 'result-info'}">
+      <div class="result-header">
+        <div class="result-icon ${kind === 'error' ? 'icon-notfound' : 'icon-info'}">${icon(iconName)}</div>
+        <div><div class="result-title ${kind === 'error' ? 'title-notfound' : 'title-info'}">${title}</div><div class="result-ruc">${sub}</div></div>
+      </div>${extra}
+    </div>`;
+
+  function show(html: string) {
+    if (!area || !btnClear) return;
+    area.hidden = false;
+    btnClear.hidden = false;
+    area.innerHTML = html;
+  }
+
+  function buscar(raw: string) {
+    if (rucInput) rucInput.value = raw;
+    buscarRUC();
+  }
+
+  area?.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-ruc],[data-nombre],[data-copy]');
+    if (!t) return;
+    if (t.dataset.copy) { navigator.clipboard?.writeText(t.dataset.copy).catch(() => {}); return; }
+    buscar(t.dataset.ruc ?? t.dataset.nombre ?? '');
+  });
+
+  async function buscarRUC() {
+    if (!rucInput || !area) return;
+    const raw = rucInput.value.trim();
+    if (!raw) {
+      show(msgBox('error', 'alert-triangle', 'Ingresá un RUC o nombre', 'Escribí un número de RUC o al menos 3 letras.'));
+      rucInput.focus();
+      return;
+    }
+    const porNombre = /[a-záéíóúñü]/i.test(raw);
+    show('<div class="result-loading"><div class="spinner"></div>Consultando datos del contribuyente…</div>');
+
+    if (porNombre) {
+      if (raw.length < 3) {
+        show(msgBox('error', 'alert-triangle', 'Ingresá al menos 3 caracteres', 'Para buscar por nombre escribí al menos 3 letras.'));
+        return;
+      }
+      try {
+        const r = await fetch(`https://turuc.com.py/api/contribuyente/search?search=${encodeURIComponent(raw)}&page=0`, { headers: { Accept: 'application/json' } });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const json = await r.json();
+        const lista: any[] = Array.isArray(json?.data?.contribuyentes) ? json.data.contribuyentes : [];
+        if (!lista.length) {
+          show(msgBox('error', 'circle-x', 'Sin resultados', `No se encontraron contribuyentes con “<strong>${esc(raw)}</strong>”.`,
+            '<div class="not-found-sub">Verificá la ortografía o intentá con el número de RUC.</div>'));
+          return;
+        }
+        const rows = lista.map((d) => {
+          const ruc = String(d.ruc || '').split('-')[0].replace(/\D/g, '');
+          const estado = String(d.estado || '').toUpperCase();
+          return `<button type="button" class="result-item" data-ruc="${esc(ruc)}">
+            <div class="result-item-name">${esc(d.razonSocial || 'Sin razón social')}</div>
+            <div class="result-item-meta"><span>RUC ${esc(d.ruc || '—')}</span><span class="badge-estado ${estadoClass(estado)}">${esc(estado || 'Sin estado')}</span></div>
+          </button>`;
+        }).join('');
+        show(`<div class="result-count">${lista.length} resultado${lista.length !== 1 ? 's' : ''} para “${esc(raw)}” · tocá uno para ver el detalle</div><div class="result-list">${rows}</div>`);
+      } catch {
+        show(msgBox('error', 'alert-triangle', 'Error de conexión', 'No se pudo conectar con el servicio. Intentá de nuevo.',
+          '<div class="not-found-sub">Si el problema persiste, ingresá el número de RUC directamente.</div>'));
+      }
+      return;
+    }
+
+    const rucNum = parseInt(raw.replace(/[-\s.]/g, ''), 10);
+    if (isNaN(rucNum)) {
+      show(msgBox('error', 'alert-triangle', 'RUC inválido', 'El RUC debe ser numérico, sin dígito verificador ni guiones.'));
+      return;
+    }
+
+    let datos: any = null;
+    try {
+      const r = await fetch(`https://turuc.com.py/api/contribuyente/${rucNum}`, { headers: { Accept: 'application/json' } });
+      if (r.ok) {
+        const json = await r.json();
+        if (json?.data?.ruc) datos = json.data;
+      }
+    } catch { /* se informa como no encontrado */ }
+
+    if (datos) {
+      const estado = String(datos.estado || '').toUpperCase();
+      const tipo = datos.esEntidadPublica ? 'Entidad pública' : datos.esPersonaJuridica ? 'Persona jurídica' : 'Persona física';
+      const nombre = datos.razonSocial || 'Sin razón social';
+      const info = `
+        <div class="contribuyente-info">
+          <button type="button" class="contribuyente-nombre" data-nombre="${esc(nombre)}" title="Buscar contribuyentes con este nombre">${esc(nombre)}</button>
+          <div class="contribuyente-meta">
+            <span class="badge-estado ${estadoClass(estado)}">${esc(estado || 'Sin estado')}</span>
+            <span>· ${tipo}</span>
+            <span>· RUC ${esc(datos.ruc || rucNum)}</span>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <a href="https://marangatu.set.gov.py/eset/login?usuario=${rucNum}" target="_blank" rel="noopener noreferrer" class="quick-action-btn" data-copy="${rucNum}">
+            ${icon('link')} Ingresá a Marangatú
+          </a>
+          <span class="quick-action-hint"><strong>Si este es tu RUC,</strong> se abre Marangatú con el usuario cargado. Si no aparece, ya está copiado: pegalo con Ctrl+V.</span>
+        </div>`;
+      show(msgBox('info', 'info-circle', 'RUC válido', `RUC consultado: <strong>${rucNum}</strong>`, info));
+      return;
+    }
+
+    show(msgBox('error', 'circle-x', 'RUC no encontrado', `RUC consultado: <strong>${rucNum}</strong>`,
+      `<div class="not-found-text">No se encontraron datos asociados a este RUC.</div>
+       <div class="not-found-sub">Verificá que ingresaste el número correcto (sin dígito verificador). Si es reciente o fue reactivado, puede que todavía no figure. Consultá en <a href="https://www.dnit.gov.py" target="_blank" rel="noopener noreferrer">dnit.gov.py</a> o <a href="#contacto">escribinos</a>.</div>`));
+  }
+
+  $<HTMLFormElement>('ruc-form')?.addEventListener('submit', (e) => { e.preventDefault(); buscarRUC(); });
+  btnClear?.addEventListener('click', () => {
+    if (rucInput) { rucInput.value = ''; rucInput.focus(); }
+    if (area) { area.hidden = true; area.innerHTML = ''; }
+    btnClear.hidden = true;
+  });
+
+  // ── REVEAL AL HACER SCROLL ──
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // ── SECCIÓN ACTIVA EN EL MENÚ ──
+  const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach((a) => a.hash === `#${en.target.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  navLinks.forEach((a) => { const s = a.hash && document.querySelector(a.hash); if (s) spy.observe(s); });
+
+  // ── WHATSAPP FLOTANTE (aparece después del hero) ──
+  const waFloat = document.querySelector('.wa-float');
+  const hero = document.querySelector('.hero');
+  if (waFloat && hero) {
+    new IntersectionObserver(([en]) => waFloat.classList.toggle('show', !en.isIntersecting)).observe(hero);
+  } else waFloat?.classList.add('show');
+</script>

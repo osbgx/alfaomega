@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import { NAV, SITE, wa } from '../lib/site';
+const { home = false } = Astro.props;
+const h = home ? '' : '/';
+const waHref = wa('Hola, quiero comunicarme directamente con un asesor.');
+---
+<div class="cotizacion-strip" role="region" aria-label="Cotizaciones de referencia en guaraníes">
+  <div class="cotizacion-content">
+    <div class="cotizacion-carousel" aria-live="off">
+      <div class="cotizacion-item active">
+        <span class="cotizacion-pair">USD/PYG</span>
+        <span class="cotizacion-rates">
+          <span class="cotizacion-label-sm">Compra</span> <strong id="rate-compra">—</strong>
+          <span class="cotizacion-sep" aria-hidden="true">·</span>
+          <span class="cotizacion-label-sm">Venta</span> <strong id="rate-venta">—</strong>
+        </span>
+      </div>
+      <div class="cotizacion-item">
+        <span class="cotizacion-pair">EUR/PYG</span>
+        <span class="cotizacion-rate" id="rate-eur">—</span>
+      </div>
+      <div class="cotizacion-item">
+        <span class="cotizacion-pair">BRL/PYG</span>
+        <span class="cotizacion-rate" id="rate-brl">—</span>
+      </div>
+      <div class="cotizacion-item">
+        <span class="cotizacion-pair">ARS/PYG</span>
+        <span class="cotizacion-rate" id="rate-ars">—</span>
+      </div>
+    </div>
+    <a href="https://www.bcp.gov.py/webapps/web/cotizacion/referencial-fluctuante" target="_blank" rel="noopener noreferrer" class="cotizacion-link" aria-label="Ver cotización oficial del BCP (abre en una pestaña nueva)">BCP <span>oficial</span> <Icon name="external-link" size={11} /></a>
+  </div>
+</div>
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Principal">
+    <a href={home ? '#top' : '/'} class="logo" aria-label={`${SITE.shortName} — inicio`}>
+      <img src="/logo-gradiente.svg" alt="" width="28" height="30">
+      {SITE.shortName}
+    </a>
+
+    <div class="nav-desktop">
+      {NAV.map((n) => <a href={`${h}${n.href}`} data-nav>{'short' in n ? n.short : n.label}</a>)}
+      <a class="btn btn-primary" href={waHref} target="_blank" rel="noopener">
+        <Icon name="brand-whatsapp" size={16} /> WhatsApp
+      </a>
+    </div>
+
+    <details class="nav-mobile" data-mobile-menu>
+      <summary aria-label="Menú">
+        <span class="icon-open"><Icon name="menu" size={22} /></span>
+        <span class="icon-close"><Icon name="x" size={22} /></span>
+      </summary>
+      <div class="nav-mobile-panel">
+        {NAV.map((n) => <a href={`${h}${n.href}`}>{n.label}<Icon name="chevron-right" size={18} /></a>)}
+        <a class="btn btn-primary" href={waHref} target="_blank" rel="noopener">
+          <Icon name="brand-whatsapp" size={16} /> Escribinos por WhatsApp
+        </a>
+      </div>
+    </details>
+  </nav>
+</header>

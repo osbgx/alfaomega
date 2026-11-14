@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { wa, CONTACT } from '../lib/site';
+const chips = ['Impuestos DNIT', 'Balances', 'EAS y sociedades', 'IPS patronal', 'Rúbrica de libros', 'SIARA'];
+---
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="/logo-blanco.svg" alt="" class="hero-omega hero-omega-1" width="560" height="605">
+    <img src="/logo-blanco.svg" alt="" class="hero-omega hero-omega-2" width="360" height="389">
+    <div class="hero-grid"></div>
+    <div class="hero-grain"></div>
+  </div>
+  <div class="wrap hero-inner stagger">
+    <p class="eyebrow">Estudio contable · {CONTACT.city}, {CONTACT.countryName}</p>
+    <h1 id="hero-title">Números claros, <span>negocio exitoso</span></h1>
+    <p class="hero-lead">Impuestos, balances, apertura de empresas y todo lo que tu negocio necesita para estar al día con la DNIT y el IPS. Sin complicaciones.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-white" href={wa('Hola, quiero más información sobre los servicios de Consultoría Contable ALFAOMEGA.')} target="_blank" rel="noopener">
+        <Icon name="brand-whatsapp" size={16} />
+        Hablemos ahora
+      </a>
+      <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+    </div>
+    <ul class="hero-chips" aria-label="Áreas de trabajo">
+      {chips.map((c) => <li>{c}</li>)}
+    </ul>
+  </div>
+  <a href="#servicios" class="hero-scroll" aria-label="Bajar a servicios"></a>
+</section>

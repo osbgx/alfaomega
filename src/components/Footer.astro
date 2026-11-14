@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import { SITE, CONTACT, SOCIAL, AUTHOR, NAV, wa } from '../lib/site';
+const { home = false } = Astro.props;
+const h = home ? '' : '/';
+const waHref = wa('Hola, me interesa una asesoría contable.');
+const year = new Date().getFullYear();
+const newTab = '(abre en una pestaña nueva)';
+---
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href={home ? '#top' : '/'} class="footer-logo">
+        <img src="/logo-blanco.svg" alt="" width="30" height="32" loading="lazy">
+        <span>{SITE.shortName}</span>
+      </a>
+      <p>Consultoría contable integral en {CONTACT.city} para personas, emprendedores y empresas, con atención clara y cercana en cada paso.</p>
+      <p class="footer-slogan">{SITE.tagline}</p>
+      <div class="footer-actions">
+        <a class="btn btn-primary" href={`${h}#contacto`}>Pedir presupuesto</a>
+        <a class="btn btn-ghost" href={waHref} target="_blank" rel="noopener">
+          <Icon name="brand-whatsapp" size={16} /> WhatsApp <span class="sr-only">{newTab}</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="footer-col" aria-labelledby="footer-secciones">
+      <h2 id="footer-secciones">Secciones</h2>
+      <ul class="footer-links">
+        <li><a href={home ? '#top' : '/'}>Inicio</a></li>
+        {NAV.map((n) => <li><a href={`${h}${n.href}`}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Contacto</h2>
+      <ul class="footer-links">
+        <li><a href={waHref} target="_blank" rel="noopener"><Icon name="brand-whatsapp" size={16} /> {CONTACT.phoneIntl}<span class="sr-only"> {newTab}</span></a></li>
+        <li><a href={`mailto:${CONTACT.email}`}><Icon name="mail" size={16} /> {CONTACT.email}</a></li>
+        <li><span><Icon name="map-pin" size={16} /> {CONTACT.city}, {CONTACT.countryName}</span></li>
+        <li><span><Icon name="clock" size={16} /> {CONTACT.hours}</span></li>
+      </ul>
+      <ul class="footer-social" aria-label="Redes sociales">
+        {SOCIAL.map((s) => (
+          <li><a href={s.url} target="_blank" rel="noopener me" aria-label={`${SITE.shortName} en ${s.label} ${newTab}`}><Icon name={s.icon} size={18} /></a></li>
+        ))}
+        <li><a href={waHref} target="_blank" rel="noopener" aria-label={`${SITE.shortName} en WhatsApp ${newTab}`}><Icon name="brand-whatsapp" size={18} /></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© {year} {SITE.name}. Todos los derechos reservados.</span>
+    <ul class="footer-legal">
+      <li><a href="/sitemap.xml">Mapa del sitio</a></li>
+      <li>
+        <a class="footer-credit" href={AUTHOR.creditUrl} target="_blank" rel="noopener author" title={`Sitio desarrollado por ${AUTHOR.name}`}>
+          <Icon name="code" size={14} /> {AUTHOR.credit}<span class="sr-only"> {newTab}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</footer>

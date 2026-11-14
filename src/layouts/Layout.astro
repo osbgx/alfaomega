@@ -1,0 +1,210 @@
+---
+import '../styles/global.css';
+import { SITE, CONTACT, AUTHOR, SOCIAL, SERVICES, FAQ, abs, stripHtml } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  faq?: boolean;
+}
+const {
+  title = SITE.title,
+  description = SITE.description,
+  path = '/',
+  ogImage = SITE.ogImage,
+  noindex = false,
+  faq = false,
+} = Astro.props;
+
+const canonical = abs(path);
+const image = abs(ogImage);
+const year = new Date().getFullYear();
+const modified = new Date().toISOString();
+
+const authorNode = {
+  '@type': 'Person',
+  '@id': `${AUTHOR.url}/#author`,
+  name: AUTHOR.name,
+  url: AUTHOR.url,
+};
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': ['AccountingService', 'LocalBusiness'],
+    '@id': `${SITE.url}/#business`,
+    name: SITE.name,
+    alternateName: SITE.shortName,
+    description: SITE.description,
+    slogan: SITE.tagline,
+    url: `${SITE.url}/`,
+    logo: abs('/logo-gradiente.svg'),
+    image,
+    telephone: `+${CONTACT.whatsapp}`,
+    email: CONTACT.email,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: CONTACT.city,
+      addressCountry: CONTACT.country,
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: CONTACT.geo.lat, longitude: CONTACT.geo.lng },
+    areaServed: { '@type': 'Country', name: CONTACT.countryName },
+    openingHoursSpecification: [{
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:00',
+      closes: '17:00',
+    }],
+    contactPoint: [{
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: `+${CONTACT.whatsapp}`,
+      email: CONTACT.email,
+      availableLanguage: ['es'],
+      areaServed: CONTACT.country,
+    }],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Servicios contables',
+      itemListElement: SERVICES.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.title, description: s.text },
+      })),
+    },
+    ...(SOCIAL.length ? { sameAs: SOCIAL.map((s) => s.url) } : {}),
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    url: `${SITE.url}/`,
+    name: SITE.name,
+    inLanguage: SITE.lang,
+    publisher: { '@id': `${SITE.url}/#business` },
+    creator: { '@id': `${AUTHOR.url}/#author` },
+    author: { '@id': `${AUTHOR.url}/#author` },
+    copyrightHolder: { '@id': `${SITE.url}/#business` },
+    copyrightYear: year,
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: SITE.lang,
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    about: { '@id': `${SITE.url}/#business` },
+    primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
+    dateModified: modified,
+    author: { '@id': `${AUTHOR.url}/#author` },
+    creator: { '@id': `${AUTHOR.url}/#author` },
+  },
+  authorNode,
+];
+
+if (faq) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    isPartOf: { '@id': `${canonical}#webpage` },
+    mainEntity: FAQ.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: stripHtml(f.a) },
+    })),
+  });
+}
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+<!DOCTYPE html>
+<html lang={SITE.lang} dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script is:inline>document.documentElement.classList.add('js')</script>
+
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <link rel="alternate" hreflang="es-PY" href={canonical}>
+  <link rel="alternate" hreflang="x-default" href={canonical}>
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}>
+  <meta name="keywords" content={SITE.keywords.join(', ')}>
+
+  <!-- Autoría -->
+  <meta name="author" content={AUTHOR.name}>
+  <meta name="creator" content={AUTHOR.name}>
+  <meta name="designer" content={AUTHOR.name}>
+  <meta name="publisher" content={SITE.name}>
+  <meta name="copyright" content={`© ${year} ${SITE.name}. Sitio desarrollado por ${AUTHOR.name}`}>
+  <meta name="web_author" content={`${AUTHOR.name} — ${AUTHOR.url}`}>
+  <meta name="reply-to" content={CONTACT.email}>
+  <link rel="author" href={AUTHOR.url}>
+  <link rel="author" type="text/plain" href="/humans.txt">
+  <meta name="generator" content={Astro.generator}>
+
+  <!-- Local -->
+  <meta name="geo.region" content="PY-ASU">
+  <meta name="geo.placename" content={CONTACT.city}>
+  <meta name="geo.position" content={`${CONTACT.geo.lat};${CONTACT.geo.lng}`}>
+  <meta name="ICBM" content={`${CONTACT.geo.lat}, ${CONTACT.geo.lng}`}>
+
+  <!-- Navegador / PWA -->
+  <meta name="theme-color" content={SITE.themeColor}>
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="application-name" content={SITE.shortName}>
+  <meta name="apple-mobile-web-app-title" content={SITE.shortName}>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- LLMs / IA -->
+  <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+  <link rel="help" type="text/plain" href="/llm.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content={SITE.locale}>
+  <meta property="og:site_name" content={SITE.name}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={image}>
+  <meta property="og:image:secure_url" content={image}>
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={`${SITE.name} — ${SITE.tagline}`}>
+  <meta property="og:updated_time" content={modified}>
+  <meta property="article:author" content={AUTHOR.url}>
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={image}>
+  <meta name="twitter:image:alt" content={`${SITE.name} — ${SITE.tagline}`}>
+  <meta name="twitter:creator" content={AUTHOR.name}>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+  <link rel="preload" as="image" href="/hero-bg.webp" type="image/webp" fetchpriority="high">
+  <link rel="preconnect" href="https://open.er-api.com" crossorigin>
+
+  <script type="application/ld+json" set:html={jsonLd} />
+</head>
+<body>
+  <Fragment set:html={`<!-- Sitio desarrollado por ${AUTHOR.name} — ${AUTHOR.url} · © ${year} ${SITE.name} -->`} />
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <slot />
+</body>
+</html>

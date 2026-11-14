@@ -1,0 +1,31 @@
+---
+import Icon from '../components/Icon.astro';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Method from '../components/Method.astro';
+import ToolsFaq from '../components/ToolsFaq.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import Scripts from '../components/Scripts.astro';
+import { wa } from '../lib/site';
+---
+
+<Layout faq>
+  <Header home />
+  <main id="main">
+    <Hero />
+    <Services />
+    <Method />
+    <ToolsFaq />
+    <Contact />
+  </main>
+  <Footer home />
+
+  <a href={wa('Hola, quiero más información.')} target="_blank" rel="noopener" class="wa-float" aria-label="Escribinos por WhatsApp (abre en una pestaña nueva)">
+    <Icon name="brand-whatsapp" size={28} />
+  </a>
+
+  <Scripts />
+</Layout>
