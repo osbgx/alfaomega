@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { SITE, CONTACT, AUTHOR, SOCIAL, SERVICES, FAQ, abs, stripHtml } from '../lib/site';
+import { SITE, CONTACT, AUTHOR, SOCIAL, SERVICES, FAQ, abs, u, stripHtml } from '../lib/site';
+import heroWebp from '../assets/hero-bg.webp?url';
 
 interface Props {
   title?: string;
@@ -143,7 +144,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   <meta name="web_author" content={`${AUTHOR.name} — ${AUTHOR.url}`}>
   <meta name="reply-to" content={CONTACT.email}>
   <link rel="author" href={AUTHOR.url}>
-  <link rel="author" type="text/plain" href="/humans.txt">
+  <link rel="author" type="text/plain" href={u('/humans.txt')}>
   <meta name="generator" content={Astro.generator}>
 
   <!-- Local -->
@@ -159,15 +160,15 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="application-name" content={SITE.shortName}>
   <meta name="apple-mobile-web-app-title" content={SITE.shortName}>
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" href={u('/favicon.ico')} sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')}>
+  <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')}>
+  <link rel="manifest" href={u('/site.webmanifest')}>
 
   <!-- LLMs / IA -->
-  <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
-  <link rel="help" type="text/plain" href="/llm.txt">
-  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="llms.txt" href={u('/llms.txt')}>
+  <link rel="help" type="text/plain" href={u('/llm.txt')}>
+  <link rel="sitemap" type="application/xml" href={u('/sitemap.xml')}>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -197,7 +198,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
-  <link rel="preload" as="image" href="/hero-bg.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href={heroWebp} type="image/webp" fetchpriority="high">
   <link rel="preconnect" href="https://open.er-api.com" crossorigin>
 
   <script type="application/ld+json" set:html={jsonLd} />

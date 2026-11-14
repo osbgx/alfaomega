@@ -1,5 +1,5 @@
 // Generadores de archivos de texto (robots, llms, humans, sitemap, manifest).
-import { SITE, CONTACT, AUTHOR, SERVICES, ADDONS, PROCESS, FAQ, SOCIAL, stripHtml } from './site';
+import { SITE, CONTACT, AUTHOR, SERVICES, ADDONS, PROCESS, FAQ, SOCIAL, stripHtml, u } from './site';
 
 const today = () => new Date().toISOString().slice(0, 10);
 const year = () => new Date().getFullYear();
@@ -125,16 +125,16 @@ export function webManifest() {
     short_name: SITE.shortName,
     description: SITE.description,
     lang: SITE.lang,
-    start_url: '/',
-    scope: '/',
+    start_url: u('/'),
+    scope: u('/'),
     display: 'standalone',
     background_color: '#0a0e0d',
     theme_color: SITE.themeColor,
     icons: [
-      { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
-      { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-      { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
+      { src: u('/icon-192.png'), sizes: '192x192', type: 'image/png' },
+      { src: u('/icon-512.png'), sizes: '512x512', type: 'image/png' },
+      { src: u('/icon-512.png'), sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      { src: u('/favicon.svg'), sizes: 'any', type: 'image/svg+xml' },
     ],
     developer: { name: AUTHOR.name, url: AUTHOR.url },
   }, null, 2);

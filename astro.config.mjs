@@ -1,10 +1,15 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages con dominio propio (public/CNAME). Si se publica sin dominio,
-// en https://<usuario>.github.io/<repo>/, cambiar `site` y agregar `base: '/<repo>'`.
+// Publicado en GitHub Pages: https://osbgx.github.io/alfaomega/
+// Cuando el dominio propio esté activo (DNS apuntando a GitHub):
+//   1) cambiar a  site: 'https://alfaomega.com.py'  y  base: '/'
+//   2) crear public/CNAME con "alfaomega.com.py"
+//   3) en GitHub → Settings → Pages → Custom domain: alfaomega.com.py
+// Todo lo demás (canonical, sitemap, robots, llm.txt, JSON-LD) se ajusta solo.
 export default defineConfig({
-  site: 'https://alfaomega.com.py',
+  site: 'https://osbgx.github.io',
+  base: '/alfaomega',
   output: 'static',
   outDir: './dist',
   trailingSlash: 'ignore',

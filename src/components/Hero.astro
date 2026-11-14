@@ -1,12 +1,12 @@
 ---
 import Icon from './Icon.astro';
-import { wa, CONTACT } from '../lib/site';
+import { wa, CONTACT, u } from '../lib/site';
 const chips = ['Impuestos DNIT', 'Balances', 'EAS y sociedades', 'IPS patronal', 'Rúbrica de libros', 'SIARA'];
 ---
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero-bg" aria-hidden="true">
-    <img src="/logo-blanco.svg" alt="" class="hero-omega hero-omega-1" width="560" height="605">
-    <img src="/logo-blanco.svg" alt="" class="hero-omega hero-omega-2" width="360" height="389">
+    <img src={u('/logo-blanco.svg')} alt="" class="hero-omega hero-omega-1" width="560" height="605">
+    <img src={u('/logo-blanco.svg')} alt="" class="hero-omega hero-omega-2" width="360" height="389">
     <div class="hero-grid"></div>
     <div class="hero-grain"></div>
   </div>

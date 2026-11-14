@@ -1,8 +1,8 @@
 ---
 import Icon from './Icon.astro';
-import { NAV, SITE, wa } from '../lib/site';
+import { NAV, SITE, wa, u } from '../lib/site';
 const { home = false } = Astro.props;
-const h = home ? '' : '/';
+const h = home ? '' : u('/');
 const waHref = wa('Hola, quiero comunicarme directamente con un asesor.');
 ---
 <div class="cotizacion-strip" role="region" aria-label="Cotizaciones de referencia en guaraníes">
@@ -35,8 +35,8 @@ const waHref = wa('Hola, quiero comunicarme directamente con un asesor.');
 
 <header class="site-header">
   <nav class="site-nav" aria-label="Principal">
-    <a href={home ? '#top' : '/'} class="logo" aria-label={`${SITE.shortName} — inicio`}>
-      <img src="/logo-gradiente.svg" alt="" width="28" height="30">
+    <a href={home ? '#top' : u('/')} class="logo" aria-label={`${SITE.shortName} — inicio`}>
+      <img src={u('/logo-gradiente.svg')} alt="" width="28" height="30">
       {SITE.shortName}
     </a>
 

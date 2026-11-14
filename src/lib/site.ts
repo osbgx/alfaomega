@@ -1,8 +1,14 @@
 // Fuente única de datos del sitio: metadatos, JSON-LD, footer y textos.
-// Si cambia el dominio de GitHub Pages, actualizar también `site` en astro.config.mjs y public/CNAME.
+// La URL pública sale de `site` + `base` en astro.config.mjs (no hardcodear dominios acá).
+
+const ORIGIN = String(import.meta.env.SITE ?? 'https://osbgx.github.io').replace(/\/$/, '');
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, ''); // '' o '/alfaomega'
+
+/** Ruta interna con el prefijo de `base`: u('/favicon.svg') → '/alfaomega/favicon.svg' */
+export const u = (path: string) => `${BASE}${path}`;
 
 export const SITE = {
-  url: 'https://alfaomega.com.py',
+  url: `${ORIGIN}${BASE}`,
   name: 'ALFAOMEGA Consultoría Contable',
   shortName: 'ALFAOMEGA',
   title: 'ALFAOMEGA | Consultoría contable en Asunción, Paraguay',
@@ -66,7 +72,8 @@ export const NAV = [
 export const wa = (msg = 'Hola, quiero más información sobre los servicios de ALFAOMEGA.') =>
   `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(msg)}`;
 
-export const abs = (path: string) => new URL(path, SITE.url).href;
+/** URL absoluta pública: abs('/og-default.png') → 'https://…/alfaomega/og-default.png' */
+export const abs = (path: string) => `${SITE.url}${path}`;
 
 export const SERVICES = [
   { icon: 'receipt', title: 'Liquidación de impuestos', text: 'Calculamos y presentamos tus obligaciones tributarias ante la DNIT. Sin vencimientos olvidados ni multas.' },
