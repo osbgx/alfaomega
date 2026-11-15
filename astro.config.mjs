@@ -15,7 +15,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: {
     format: 'file',
-    inlineStylesheets: 'auto',
+    inlineStylesheets: 'always', // CSS pequeño: inline evita una petición bloqueante
   },
   compressHTML: true,
 });

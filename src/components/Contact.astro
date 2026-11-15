@@ -4,13 +4,13 @@ import { CONTACT, wa } from '../lib/site';
 ---
 <section class="contact" id="contacto" aria-labelledby="contacto-title">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="section-head" data-stagger>
       <p class="eyebrow">Escribinos</p>
-      <h2 id="contacto-title">Hablemos de tu negocio</h2>
+      <h2 id="contacto-title" data-split>Hablemos de tu negocio</h2>
       <p>Contanos qué necesitás y te decimos cómo te podemos ayudar. Sin compromiso.</p>
     </div>
-    <div class="contact-grid reveal">
-      <form id="contact-form" class="contact-form">
+    <div class="contact-grid">
+      <form id="contact-form" class="contact-form reveal" data-anim="left">
         <div class="field">
           <label for="nombre">Nombre</label>
           <input id="nombre" name="nombre" type="text" required autocomplete="name" placeholder="Tu nombre">
@@ -28,12 +28,12 @@ import { CONTACT, wa } from '../lib/site';
           <textarea id="mensaje" name="mensaje" required placeholder="¿En qué te podemos ayudar?"></textarea>
         </div>
         <div class="full">
-          <button type="submit" class="btn btn-primary"><Icon name="brand-whatsapp" size={16} /> Enviar consulta</button>
+          <button type="submit" class="btn btn-primary"><Icon name="brand-whatsapp" size={16} /> Enviar por WhatsApp</button>
         </div>
         <p class="form-note full">Tu consulta se abre en WhatsApp lista para enviar. No guardamos tus datos en este sitio.</p>
       </form>
 
-      <aside class="contact-side" aria-label="Contacto directo">
+      <aside class="contact-side reveal" data-anim="right" aria-label="Contacto directo">
         <div>
           <h3>¿Preferís hablar directo?</h3>
           <p>Escribinos por WhatsApp y te respondemos a la brevedad.</p>

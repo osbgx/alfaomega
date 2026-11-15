@@ -3,6 +3,9 @@ import { CONTACT } from '../lib/site';
 ---
 <script is:inline define:vars={{ WA_NUMBER: CONTACT.whatsapp }}>window.__WA = WA_NUMBER;</script>
 <script>
+  import '../scripts/animations';
+</script>
+<script>
   const WA_NUMBER: string = (window as any).__WA;
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
@@ -239,11 +242,14 @@ import { CONTACT } from '../lib/site';
     btnClear.hidden = true;
   });
 
-  // ── REVEAL AL HACER SCROLL ──
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  // ── ENLACES INTERNOS: no dejar el #sección en la URL (si no, recargar salta a esa sección) ──
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element)?.closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+    if (!a || a.origin !== location.origin || a.pathname !== location.pathname || !a.hash) return;
+    setTimeout(() => history.replaceState(null, '', location.pathname + location.search), 0);
+  });
+  // si se llegó con #sección desde un enlace externo, se respeta la llegada y luego se limpia
+  if (location.hash) setTimeout(() => history.replaceState(null, '', location.pathname + location.search), 2000);
 
   // ── SECCIÓN ACTIVA EN EL MENÚ ──
   const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];

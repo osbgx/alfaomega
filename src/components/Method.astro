@@ -4,17 +4,16 @@ const pillars = ['Experiencia que respalda', 'Compromiso que nos define', 'Resul
 ---
 <section class="method" id="proceso" aria-labelledby="proceso-title">
   <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Cómo trabajamos</p>
-      <h2 id="proceso-title">De la consulta al resultado</h2>
+    <div class="section-head" data-stagger>
+      <h2 id="proceso-title" data-split>De la consulta al resultado</h2>
       <p>La contabilidad no es solo cumplimiento: es una base sólida para decidir mejor. Cuatro pasos claros, sin sorpresas.</p>
     </div>
-    <ul class="pillars reveal">
+    <ul class="pillars" data-stagger data-anim="left">
       {pillars.map((p) => <li class="pillar"><span class="pillar-mark" aria-hidden="true"></span><span>{p}</span></li>)}
     </ul>
     <ol class="process-grid">
       {PROCESS.map((s, i) => (
-        <li class="process-step reveal">
+        <li class="process-step reveal" data-anim="flip">
           <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3>{s.title}</h3>
           <p>{s.text}</p>

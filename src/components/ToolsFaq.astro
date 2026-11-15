@@ -6,15 +6,14 @@ const cols = [FAQ.slice(0, half), FAQ.slice(half)];
 ---
 <section class="tools" id="herramientas" aria-labelledby="herramientas-title">
   <div class="wrap">
-    <div class="section-head center reveal">
-      <p class="eyebrow">Utilidades</p>
-      <h2 id="herramientas-title">Herramientas gratuitas</h2>
+    <div class="section-head center" data-stagger>
+      <h2 id="herramientas-title" data-split>Herramientas gratuitas</h2>
       <p>Sin registro, sin costos. Usalas las veces que necesites.</p>
     </div>
 
     <div class="tools-grid">
       <!-- CALCULADORA -->
-      <article class="tool-card reveal" aria-labelledby="calc-title">
+      <article class="tool-card reveal" data-anim="left" aria-labelledby="calc-title">
         <div class="tool-card-head">
           <div class="tool-card-icon"><Icon name="calculator" size={24} /></div>
           <h3 id="calc-title">Calculadora <span class="mono-accent">salarial</span></h3>
@@ -51,7 +50,7 @@ const cols = [FAQ.slice(0, half), FAQ.slice(half)];
       </article>
 
       <!-- BUSCADOR RUC -->
-      <article class="tool-card reveal" aria-labelledby="ruc-title">
+      <article class="tool-card reveal" data-anim="right" aria-labelledby="ruc-title">
         <div class="tool-card-head">
           <div class="tool-card-icon"><Icon name="search" size={24} /></div>
           <h3 id="ruc-title">Buscador <span class="mono-accent">RUC</span></h3>
@@ -65,7 +64,7 @@ const cols = [FAQ.slice(0, half), FAQ.slice(half)];
           <form id="ruc-form" role="search" novalidate>
             <label for="rucInput" class="sr-only">RUC o razón social</label>
             <div class="ruc-input-row">
-              <input type="search" id="rucInput" class="input" placeholder="Ej: 1234567 o nombre de empresa" maxlength="80" autocomplete="off" enterkeyhint="search" aria-describedby="ruc-help">
+              <input type="search" id="rucInput" class="input" placeholder="RUC o razón social" maxlength="80" autocomplete="off" enterkeyhint="search" aria-describedby="ruc-help">
               <button type="submit" class="icon-btn" aria-label="Buscar"><Icon name="search" size={18} /></button>
               <button type="button" class="icon-btn ghost" id="btnClear" aria-label="Limpiar búsqueda" hidden><Icon name="x" size={18} /></button>
             </div>
@@ -79,13 +78,12 @@ const cols = [FAQ.slice(0, half), FAQ.slice(half)];
 
 <section class="faq" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
-    <div class="section-head center reveal">
-      <p class="eyebrow">Resolvé tus dudas</p>
-      <h2 id="faq-title">Preguntas frecuentes</h2>
+    <div class="section-head center" data-stagger>
+      <h2 id="faq-title" data-split>Preguntas frecuentes</h2>
     </div>
     <div class="faq-grid">
       {cols.map((col) => (
-        <div class="faq-col reveal">
+        <div class="faq-col" data-stagger>
           {col.map((f) => (
             <details>
               <summary>{f.q}</summary>

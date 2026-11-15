@@ -4,18 +4,16 @@ import { SERVICES, ADDONS, wa } from '../lib/site';
 ---
 <section class="services" id="servicios" aria-labelledby="servicios-title">
   <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Nuestros servicios</p>
-      <h2 id="servicios-title">Todo lo que tu negocio necesita</h2>
+    <div class="section-head" data-stagger>
+      <h2 id="servicios-title" data-split>Todo lo que tu negocio necesita</h2>
       <p>Nos encargamos de la parte contable e impositiva para que vos te dediques a lo que importa: hacer crecer tu empresa.</p>
     </div>
 
     <ul class="service-grid">
-      {SERVICES.map((s, i) => (
+      {SERVICES.map((s) => (
         <li class="service-card reveal">
           <div class="service-top">
             <div class="service-icon"><Icon name={s.icon} size={22} /></div>
-            <span class="service-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           </div>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
@@ -24,13 +22,12 @@ import { SERVICES, ADDONS, wa } from '../lib/site';
     </ul>
 
     <div class="addons">
-      <div class="addons-lead reveal">
-        <p class="eyebrow">Más allá del paquete</p>
+      <div class="addons-lead reveal" data-anim="left">
         <h3>Servicios a medida</h3>
         <p>Si necesitás algo puntual que no entra en un servicio estándar, lo armamos para tu caso.</p>
       </div>
       {ADDONS.map((s) => (
-        <div class="service-card reveal">
+        <div class="service-card reveal" data-anim="zoom">
           <div class="service-top">
             <div class="service-icon"><Icon name={s.icon} size={22} /></div>
           </div>
@@ -40,9 +37,9 @@ import { SERVICES, ADDONS, wa } from '../lib/site';
       ))}
     </div>
 
-    <div class="section-cta">
+    <div class="section-cta reveal" data-anim="zoom">
       <a class="btn btn-primary" href={wa('Hola, quiero consultar sobre uno de los servicios contables.')} target="_blank" rel="noopener">
-        Quiero saber más <Icon name="arrow-right" size={16} />
+        Quiero saber más <Icon name="arrow-right" size={16} class="icon-arrow" />
       </a>
     </div>
   </div>
