@@ -72,6 +72,7 @@ ${SOCIAL.map((s) => `- ${s.label}: ${s.url}`).join('\n')}
 - [Herramientas](${SITE.url}/#herramientas)
 - [Preguntas frecuentes](${SITE.url}/#faq)
 - [Contacto](${SITE.url}/#contacto)
+- [Política de privacidad](${SITE.url}/privacidad/)
 - [Sitemap](${SITE.url}/sitemap.xml)
 
 ## Créditos

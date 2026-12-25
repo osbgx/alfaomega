@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Scripts from '../components/Scripts.astro';
+import { CONTACT, SITE, wa } from '../lib/site';
+
+const actualizada = { iso: '2026-12-25', texto: '25 de diciembre de 2026' };
+---
+<Layout
+  title="Política de privacidad | ALFAOMEGA"
+  description="Qué datos usa el sitio de ALFAOMEGA Consultoría Contable, qué servicios externos consulta y cómo ejercer tus derechos."
+  path="/privacidad/"
+>
+  <Header />
+  <main id="main" class="legal">
+    <div class="wrap">
+      <h1>Política de privacidad</h1>
+      <p class="legal-fecha">Última actualización: <time datetime={actualizada.iso}>{actualizada.texto}</time></p>
+
+      <h2>Responsable</h2>
+      <p>{SITE.name}, con sede en {CONTACT.city}, {CONTACT.countryName}. Para consultas sobre tus datos escribinos a <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> o por <a href={wa('Hola, tengo una consulta sobre mis datos personales.')} target="_blank" rel="noopener">WhatsApp al {CONTACT.whatsappDisplay}</a>.</p>
+
+      <h2>Formulario de contacto</h2>
+      <p>El formulario pide nombre, teléfono, correo y mensaje. Con esos datos se arma un mensaje de WhatsApp que enviás vos. El sitio no los guarda ni los manda a otro lugar.</p>
+      <p>Cuando nos escribís, usamos tus datos para responderte, preparar un presupuesto y, si contratás un servicio, prestarlo. No los vendemos ni los usamos con otros fines.</p>
+      <p>En el primer mensaje no hace falta que envíes contraseñas, claves de acceso ni documentos.</p>
+
+      <h2>Herramientas del sitio</h2>
+      <ul>
+        <li><strong>Calculadora salarial.</strong> El cálculo se hace en tu navegador. Los montos que escribís no salen de tu dispositivo.</li>
+        <li><strong>Buscador de RUC.</strong> El número o nombre que buscás se envía a turuc.com.py, un servicio externo que devuelve el resultado. No guardamos las búsquedas.</li>
+        <li><strong>Cotizaciones.</strong> Los valores se piden a 4hconsultinggroup.com y open.er-api.com al abrir la página.</li>
+      </ul>
+
+      <h2>Servicios de terceros</h2>
+      <p>Los servicios anteriores, WhatsApp y GitHub Pages, que aloja el sitio, pueden registrar datos técnicos de la conexión, como la dirección IP, según sus propias políticas. Algunos tienen sus servidores fuera de {CONTACT.countryName}.</p>
+
+      <h2>Cookies</h2>
+      <p>El sitio no usa cookies, publicidad ni herramientas de estadísticas.</p>
+
+      <h2>Conservación</h2>
+      <p>Conservamos las consultas mientras sean necesarias para responderlas. Si contratás un servicio, conservamos la documentación durante los plazos que exijan las normas contables y tributarias.</p>
+
+      <h2>Tus derechos</h2>
+      <p>Podés pedirnos en cualquier momento saber qué datos tuyos tenemos, para qué los usamos y con quién los compartimos, corregirlos, eliminarlos, oponerte a un uso o retirar tu consentimiento. Eliminamos los datos salvo los que la ley nos obligue a conservar.</p>
+      <p>Estos derechos tienen base en los artículos 33 y 135 de la Constitución Nacional. La Ley N° 7593/2025, de protección de datos personales, ya fue promulgada y tiene un período de transición antes de su plena vigencia, a fines de 2027. Vamos a revisar esta política a medida que se reglamente.</p>
+
+      <h2>Cambios</h2>
+      <p>Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha de actualización.</p>
+    </div>
+  </main>
+  <Footer />
+  <Scripts />
+</Layout>

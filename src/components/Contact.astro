@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { CONTACT, wa } from '../lib/site';
+import { CONTACT, u, wa } from '../lib/site';
 ---
 <section class="contact" id="contacto" aria-labelledby="contacto-title">
   <div class="wrap">
@@ -30,7 +30,7 @@ import { CONTACT, wa } from '../lib/site';
         <div class="full">
           <button type="submit" class="btn btn-primary"><Icon name="brand-whatsapp" size={16} /> Enviar por WhatsApp</button>
         </div>
-        <p class="form-note full">Tu consulta se abre en WhatsApp lista para enviar. No guardamos tus datos en este sitio.</p>
+        <p class="form-note full">Tu consulta se abre en WhatsApp lista para enviar. No guardamos tus datos en este sitio. <a href={u('/privacidad/')}>Política de privacidad</a></p>
       </form>
 
       <aside class="contact-side reveal" data-anim="right" aria-label="Contacto directo">
