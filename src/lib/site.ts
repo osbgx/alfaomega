@@ -13,7 +13,7 @@ export const SITE = {
   shortName: 'ALFAOMEGA',
   title: 'ALFAOMEGA | Consultoría contable en Asunción, Paraguay',
   description:
-    'Estudio contable en Asunción: liquidación de impuestos ante la DNIT, balances, apertura de empresas (EAS, unipersonales y sociedades), IPS y asesoramiento contable permanente.',
+    'Estudio contable en Asunción: impuestos ante la DNIT, balances, apertura de empresas (EAS, unipersonales y sociedades), IPS y asesoramiento permanente.',
   tagline: 'Números claros, negocio exitoso',
   locale: 'es_PY',
   lang: 'es-PY',
