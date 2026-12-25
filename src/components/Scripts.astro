@@ -4,6 +4,8 @@ import { CONTACT } from '../lib/site';
 <script is:inline define:vars={{ WA_NUMBER: CONTACT.whatsapp }}>window.__WA = WA_NUMBER;</script>
 <script>
   import '../scripts/animations';
+  import { iniciarFormularios } from '../scripts/formulario';
+  iniciarFormularios();
 </script>
 <script>
   const WA_NUMBER: string = (window as any).__WA;
